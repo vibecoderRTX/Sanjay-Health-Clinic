@@ -25,7 +25,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ClinicImage } from "@/components/clinic/clinic-image";
-import { HeroMotion } from "@/components/clinic/hero-motion";
 import { clinic, enquirySchema, localDate, whatsappUrl, type Enquiry } from "@/data/clinic";
 import { photos } from "@/data/clinic-images";
 
@@ -54,7 +53,6 @@ export function Hero() {
   return (
     <>
       <section className="hero" aria-labelledby="home-title">
-        <HeroMotion />
         <div className="site-width hero-grid">
           <div className="hero-copy">
             <span className="hero-badge">
@@ -156,6 +154,13 @@ export function AboutDoctor({ full = false }: { full?: boolean }) {
           photo={photos.doctor}
           alt="Dr. Sanjay Kapoor seated in the Kapoor Health Clinic consultation room"
         />
+        <div className="doctor-profile">
+          <span className="eyebrow">DOCTOR PROFILE</span>
+          <h3>{clinic.doctor.name}</h3>
+          <p>
+            <strong>{clinic.doctor.qualification}</strong> — {clinic.doctor.qualificationFullName}
+          </p>
+        </div>
       </div>
       <div>
         <SectionTitle
@@ -174,15 +179,8 @@ export function AboutDoctor({ full = false }: { full?: boolean }) {
             </div>
           ))}
         </div>
-        <div className="doctor-profile">
-          <span className="eyebrow">DOCTOR PROFILE</span>
-          <h3>{clinic.doctor.name}</h3>
-          <p>
-            <strong>{clinic.doctor.qualification}</strong> — {clinic.doctor.qualificationFullName}
-          </p>
-        </div>
         {!full && (
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="about-cta">
             <Link to="/about-doctor">
               About the doctor
               <ArrowRight />

@@ -16,7 +16,7 @@ export function ClinicImage({
   alt,
   className,
   sizes = "(max-width: 700px) calc(100vw - 36px), 50vw",
-  loading = "lazy",
+  loading = "eager",
   fetchPriority = "auto",
 }: ClinicImageProps) {
   return (

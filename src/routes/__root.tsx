@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { ClinicHeader, ClinicFooter, WhatsAppLink, SectionMotion } from "@/components/clinic/shell";
+import { ClinicHeader, ClinicFooter, WhatsAppLink } from "@/components/clinic/shell";
 
 function NotFoundComponent() {
   return (
@@ -147,7 +147,6 @@ function RootComponent() {
       <main id="main-content">
         <Outlet />
       </main>
-      <SectionMotion />
       <ClinicFooter />
       <WhatsAppLink />
     </QueryClientProvider>

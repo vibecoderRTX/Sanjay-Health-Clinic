@@ -158,44 +158,6 @@ export function ClinicHeader() {
   );
 }
 
-export function SectionMotion() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const animations = new Set<Animation>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          const element = entry.target as HTMLElement;
-          const index = Array.from(element.parentElement?.children ?? []).indexOf(element);
-          const delay = element.classList.contains("service-card") ? index * 70 : 0;
-          const animation = element.animate(
-            [
-              { opacity: 0, transform: "translateY(18px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 650, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" },
-          );
-          animations.add(animation);
-          animation.onfinish = () => animations.delete(animation);
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
-    );
-    const elements = document.querySelectorAll(
-      "main .section-title, main .about-photo, main .service-card, main .visit-steps, main .visit-checklist, main .clinic-gallery, main .review-summary, main .faq-list, main .contact-details, main .enquiry-form",
-    );
-    elements.forEach((element) => observer.observe(element));
-    return () => {
-      observer.disconnect();
-      animations.forEach((animation) => animation.cancel());
-    };
-  }, [pathname]);
-  return null;
-}
-
 export function ClinicFooter() {
   return (
     <footer className="clinic-footer">
