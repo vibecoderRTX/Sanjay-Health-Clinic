@@ -208,7 +208,7 @@ const serviceSteps = [
   {
     icon: CalendarDays,
     label: "Arrange your visit",
-    text: "Share your preferred date, then wait for the clinic to confirm availability before considering your visit planned.",
+    text: "Share your preferred date, and wait for the clinic to confirm availability before planning your visit.",
   },
 ];
 

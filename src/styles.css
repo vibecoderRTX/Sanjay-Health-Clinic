@@ -686,6 +686,8 @@ summary {
   margin-top: 42px;
 }
 .service-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--border);
   background: var(--background);
   border-radius: 14px;
@@ -727,6 +729,7 @@ summary {
   margin-top: 25px;
 }
 .service-card p {
+  flex: 1;
   font-size: 14px;
   color: var(--muted-foreground);
   line-height: 1.8;
