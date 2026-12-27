@@ -13,6 +13,11 @@ const links = [
   { label: "Location", to: "/location" },
 ] as const;
 
+const legalLinks = [
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Terms & Disclaimer", to: "/terms" },
+] as const;
+
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="Kapoor Health Clinic home">
@@ -159,6 +164,8 @@ export function ClinicHeader() {
 }
 
 export function ClinicFooter() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
   return (
     <footer className="clinic-footer">
       <div className="site-width footer-grid">
@@ -199,7 +206,18 @@ export function ClinicFooter() {
       </div>
       <div className="site-width footer-bottom">
         <span>© {new Date().getFullYear()} Kapoor Health Clinic. All rights reserved.</span>
-        <span>Clear information. Personal care.</span>
+        <nav className="footer-legal" aria-label="Privacy and legal">
+          {legalLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              aria-current={pathname === link.to ? "page" : undefined}
+              className={pathname === link.to ? "active" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );

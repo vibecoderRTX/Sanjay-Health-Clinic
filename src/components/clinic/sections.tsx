@@ -729,3 +729,82 @@ export function PageIntro({ label, title, text }: { label: string; title: string
     </section>
   );
 }
+
+export interface LegalSection {
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface LegalDocumentProps {
+  eyebrow: string;
+  summaryTitle: string;
+  summaryPoints: string[];
+  updatedLabel: string;
+  sections: LegalSection[];
+}
+
+export function LegalDocument({
+  eyebrow,
+  summaryTitle,
+  summaryPoints,
+  updatedLabel,
+  sections,
+}: LegalDocumentProps) {
+  return (
+    <section className="section-pad site-width legal-layout">
+      <aside className="legal-summary" aria-labelledby="legal-summary-title">
+        <span className="eyebrow">
+          <span />
+          {eyebrow}
+        </span>
+        <h2 id="legal-summary-title">{summaryTitle}</h2>
+        <ul className="legal-summary-list">
+          {summaryPoints.map((point) => (
+            <li key={point}>
+              <Check size={16} />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="legal-contact-box">
+          <p>
+            <strong>{clinic.name}</strong>
+            <span>{clinic.address}</span>
+            <a href={clinic.tel}>
+              <Phone size={15} />
+              {clinic.phone}
+            </a>
+          </p>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/contact">
+              Contact the clinic
+              <ArrowUpRight />
+            </Link>
+          </Button>
+        </div>
+        <p className="legal-updated">{updatedLabel}</p>
+      </aside>
+      <div className="legal-sections">
+        {sections.map((section, index) => (
+          <article className="legal-section" key={section.title}>
+            <span className="legal-index">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {section.bullets && section.bullets.length > 0 && (
+                <ul>
+                  {section.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
